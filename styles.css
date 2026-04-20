@@ -1,0 +1,389 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Michroma', sans-serif;
+}
+
+/* BACKGROUND */
+body {
+
+  background:rgb(12, 26, 42);
+  color: white;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* SOFT GLOW BLOBS */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(120px);
+  z-index: -1;
+}
+
+body::before {
+  background: rgba(77,166,255,0.35);
+  top: -100px;
+  left: -100px;
+}
+
+body::after {
+  background: rgba(0,200,255,0.25);
+  bottom: -100px;
+  right: -100px;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  width: 200px;
+  height: 100vh;
+  padding: 30px;
+
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255,255,255,0.15);
+}
+
+.sidebar h2 {
+  margin-bottom: 40px;
+  color: gold;
+  font-size: 1.2rem;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  margin: 20px 0;
+}
+
+.sidebar a {
+  color: #aaa;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  color: gold;
+  text-shadow: 0 0 10px #f9ff4d;
+}
+
+/* MAIN */
+.main {
+  margin-left: 200px;
+  padding: 40px;
+  width: calc(100% - 200px);
+}
+
+/* ================= HERO ================= */
+
+/* HERO CLEAN FIX */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 60px;
+}
+
+/* LEFT TEXT */
+.hero-left {
+  max-width: 60%;
+}
+
+/* NAME */
+.typing-name {
+  font-family: 'Michroma', sans-serif;
+  font-size: 4.8rem;
+  font-weight: 700; /* Playfair looks best at 700 */
+  color:gold;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+
+/* ROLE (half of name) */
+.typing-role {
+  font-family: 'Michroma', sans-serif;
+  font-size: 2.4rem;   /* exactly 1/2 of name */
+  color:darkgoldenrod;
+  margin-top: 10px;
+
+  white-space: nowrap;
+  overflow: hidden;
+}
+/* RIGHT IMAGE (FIXED SMALL) */
+.hero-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* IMAGE — THIS IS THE MAIN FIX */
+.hero-right img {
+  width: 220px;   /* SMALL */
+  height: 220px;
+  object-fit: cover;
+
+  border-radius: 15px;
+}
+
+/* RIGHT SIDE */
+.hero-right {
+  display: flex;
+  justify-content: center;
+}
+
+/* PROFILE CARD */
+.profile-card {
+  overflow: hidden;
+}
+
+.profile-card::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.3),
+    transparent
+  );
+
+  transform: rotate(25deg);
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.profile-card:hover::after {
+  opacity: 1;
+  animation: shine 1s linear;
+}
+
+@keyframes shine {
+  from { transform: translateX(-100%) rotate(25deg); }
+  to { transform: translateX(100%) rotate(25deg); }
+}
+
+/* IMAGE */
+.profile-card img {
+  width: 260px;   /* ~3 inches */
+  height: 260px;
+
+  object-fit: cover;
+  border-radius: 18px;
+
+  display: bloc
+  k;
+}
+
+/* HOVER */
+.profile-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.9),
+    0 0 60px rgba(77,166,255,0.7);
+}
+
+/* ================= GRID ================= */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+/* GLASS CARDS */
+.info-card {
+  position: relative;
+  min-height: 200px;
+  padding: 25px;
+  border-radius: 20px;
+
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(30px);
+
+  border: 1px solid rgba(255,255,255,0.2);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.3),
+    0 10px 40px rgba(0,0,0,0.8);
+
+  transition: 0.4s ease;
+}
+
+/* HOVER CARDS */
+.info-card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.9),
+    0 0 35px rgba(77,166,255,0.7);
+}
+
+/* ALL CARDS LIFT */
+.info-card.lift-all {
+  animation: liftAll 0.4s ease forwards;
+}
+
+@keyframes liftAll {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-12px) scale(1.04);
+    box-shadow:
+      0 10px 30px rgba(0,0,0,0.6),
+      0 0 20px rgba(77,166,255,0.5);
+  }
+
+  100% {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow:
+      0 15px 40px rgba(0,0,0,0.8),
+      0 0 25px rgba(77,166,255,0.6);
+  }
+}
+/* TEXT */
+.info-card h3 {
+  margin-bottom: 10px;
+}
+
+.info-card p,
+.info-card li {
+  color: #ddd;
+  margin: 6px 0;
+}
+
+.info-card ul {
+  list-style: none;
+}
+
+/* LINKS */
+.info-card a {
+  color: #4da6ff;
+  text-decoration: none;
+}
+
+.info-card a:hover {
+  color: white;
+  text-shadow: 0 0 12px #4da6ff;
+}
+
+/* SECTION TITLES (About, Skills, Projects, Contact) */
+.info-card h3 {
+  color: #ffd54f; /* soft premium yellow */
+
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  margin-bottom: 12px;
+
+  /* subtle glow */
+  text-shadow: 0 0 8px rgba(255, 213, 79, 0.4);
+}
+/* ================= ANIMATIONS ================= */
+
+@keyframes gradientMove {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* 🔥 CURSOR GLOW FIX */
+.cursor-light {
+  position: fixed;
+  width: 250px;
+  height: 250px;
+
+  background: radial-gradient(
+    circle,
+    rgba(77,166,255,0.35),
+    rgba(77,166,255,0.15) 40%,
+    transparent 70%
+  );
+
+  pointer-events: none;
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+  z-index: 9999; /* 🔥 IMPORTANT */
+}
+/* FOOTER */
+.footer {
+  margin-top: 80px;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* TEXT */
+.footer-text {
+  font-family: 'Michroma', sans-serif;
+  font-size: 1.2rem;
+  color: #ffd64f8e;
+
+  border-right: 2px solid #ffd54f;
+  white-space: nowrap;
+  overflow: hidden;
+
+  display: inline-block;
+}
+
+/* CURSOR BLINK */
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.footer-text {
+  animation: blink 0.7s infinite;
+}
+/* BRAIN POSITION */
+.brain-container {
+  margin-top: 20px;
+  position: relative;
+}
+
+/* SVG */
+.brain-svg {
+  width: 220px;
+  height: 220px;
+}
+
+/* PARTS */
+.brain-part {
+  fill: rgba(77,166,255,0.2);
+  stroke: #4da6ff;
+  stroke-width: 2;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+/* HOVER EFFECT */
+.brain-part:hover {
+  fill: rgba(77,166,255,0.6);
+  filter: drop-shadow(0 0 10px #4da6ff);
+}
+
+/* LABEL */
+.brain-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  margin-top: 10px;
+
+  font-family: 'Playfair Display', serif;
+  color: #ffd54f;
+
+  font-size: 1.2rem;
+}
